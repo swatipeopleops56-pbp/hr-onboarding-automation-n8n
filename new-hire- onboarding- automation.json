@@ -1,0 +1,1083 @@
+{
+  "name": "New Hire Onboarding Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "New Hire Onboarding Request",
+        "formDescription": "HR completes this form once an offer is accepted",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name"
+            },
+            {
+              "fieldLabel": "Personal Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Job Title"
+            },
+            {
+              "fieldLabel": "Department",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "People Operations"
+                  },
+                  {
+                    "option": "Engineering"
+                  },
+                  {
+                    "option": "Sales"
+                  },
+                  {
+                    "option": "Finance"
+                  },
+                  {
+                    "option": "IT"
+                  },
+                  {
+                    "option": "Product"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Manager Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Start Date",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Work Location",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Toronto Office"
+                  },
+                  {
+                    "option": "Hybrid"
+                  },
+                  {
+                    "option": "Remote"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Employment Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Full-time"
+                  },
+                  {
+                    "option": "Part-time, "
+                  },
+                  {
+                    "option": "Contract"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "060e3dec-ccff-4031-8701-01a0a2e9211f",
+      "name": "On form submission",
+      "webhookId": "b6ffeaf4-5060-4725-88b2-0f3c260d556b"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6f08ff51-a1ff-49bd-bb19-250065a95c90",
+              "leftValue": "={{ $json['Work Location'] }}",
+              "rightValue": "Remote",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        48,
+        0
+      ],
+      "id": "6de9a925-b8ed-45ac-b326-4bc44e628be4",
+      "name": "Is Remote?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1afad7a0-f67b-4e15-bc17-ba349f21408b",
+              "name": "Equipment Task",
+              "value": "Ship laptop and equipment to home address",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        -96
+      ],
+      "id": "c71918bc-20d7-49d5-85fa-4fcb0434a905",
+      "name": "Remote Equipment"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "387cd2d0-9381-4911-8566-cbca60c10d56",
+              "name": "Equipment Task",
+              "value": "Set up desk, laptop and building access badge",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        272,
+        96
+      ],
+      "id": "b3955cbd-01be-4faa-b10a-170c24818e98",
+      "name": "Office Equipment"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('On form submission').item.json.Department }}",
+                    "rightValue": "Engineering",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "083165fa-1d87-4098-9761-2b5fb6788ff8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Engineering"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "32c24a62-ad05-438c-bc34-cce2a7db52f1",
+                    "leftValue": "={{ $('On form submission').item.json.Department }}",
+                    "rightValue": "Human Resources",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Human Resources"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8ab064c7-04cf-4788-ba08-773caf2ab4b0",
+                    "leftValue": "={{ $('On form submission').item.json.Department }}",
+                    "rightValue": "Sales",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Sales"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b35f67a0-d095-44a8-a9ac-d141f9c4e447",
+                    "leftValue": "={{ $('On form submission').item.json.Department }}",
+                    "rightValue": "Product",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Product"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "a1a9ac2e-9e28-4591-81a1-146b8ceed598",
+                    "leftValue": "={{ $('On form submission').item.json.Department }}",
+                    "rightValue": "Finance",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Finance"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "1d0ddc97-aafa-42a4-9951-bbd3af2d8ca4",
+                    "leftValue": "={{ $('On form submission').item.json.Department }}",
+                    "rightValue": "IT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "IT"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        544,
+        -80
+      ],
+      "id": "951c95c3-7bc3-49b0-8d8d-bdc12a0fa711",
+      "name": "Department Access"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cf18cf05-45ca-4bc8-a125-d91fbad4f588",
+              "name": "System Access",
+              "value": "Company email, Slack, HR portal, GitHub, Jira",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -512
+      ],
+      "id": "d784a9e0-c946-4bb9-997e-527161657e86",
+      "name": "Access – Engineering"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "88c43389-30fe-4471-a916-26a2bf7a17d6",
+              "name": "System Access",
+              "value": "Company email, Slack, HR portal, Workday, ServiceNow",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -336
+      ],
+      "id": "9ade6d0f-09e8-4837-bff6-6c763f7bc61a",
+      "name": "Access – HR"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "38e4eed1-9091-462c-b18d-32da92ef823f",
+              "name": "System Access",
+              "value": "Company email, Slack, HR portal, CRM, LinkedIn Sales Navigator",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -176
+      ],
+      "id": "bfdb3e64-d4c2-4d55-b8c9-7bb89a27f68b",
+      "name": "Access – Sales"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb7d3cd2-cb96-49c6-8032-379980372f11",
+              "name": "System Access",
+              "value": "Company email, Slack, HR portal, Jira, Figma",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        0
+      ],
+      "id": "c9e77233-e2c9-4e48-97c3-f5260b4f40d2",
+      "name": "Access – Product"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "95226d79-1238-4a86-8bc6-52bf8efa8975",
+              "name": "System Access",
+              "value": "Company email, Slack, HR portal, ERP finance system, Expense tool",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        144
+      ],
+      "id": "4806378c-7e7b-4fd5-9693-2e4b3b41bb69",
+      "name": "Access – Finance"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "272aed78-9d27-4c71-8198-cb831ceceb1d",
+              "name": "System Access",
+              "value": "Company email, Slack, HR portal, Admin console, ServiceNow",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        912,
+        304
+      ],
+      "id": "517688a5-3779-4e8a-88fb-049213cc693b",
+      "name": "Access – IT"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dde6017b-8b42-4831-8dab-c69f3b561bd5",
+              "name": "System Access",
+              "value": "Company email, Slack, HR portal",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        912,
+        480
+      ],
+      "id": "2ddc83ca-231f-486c-a270-7c4d1dbe8d1f",
+      "name": "Access – Standard"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1264,
+        0
+      ],
+      "id": "84e78890-b737-4011-bbe0-28c6751f9103",
+      "name": "Onboarding Plan Ready"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1fjx9ONANMsfcXrw1SZwSKajPxAMcvFqRGQWqev6X6JI",
+          "mode": "list",
+          "cachedResultName": "New Hire Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fjx9ONANMsfcXrw1SZwSKajPxAMcvFqRGQWqev6X6JI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "New Hires",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fjx9ONANMsfcXrw1SZwSKajPxAMcvFqRGQWqev6X6JI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $json['Full Name'] }}",
+            "Job Title": "={{ $json['Job Title'] }}",
+            "Department": "={{ $json['Department'] }}",
+            "Manager Email": "={{ $json['Manager Email'] }}",
+            "First Day": "={{ $json['First Day'] }}",
+            "Work Location": "={{ $json['Work Location'] }}",
+            "Equipment Task": "={{ $json['Equipment Task'] }}",
+            "System Access": "={{ $json['System Access'] }}",
+            "30-Day Check-in": "={{ $json['30-Day Check-in'] }}",
+            "60-Day Check-in": "={{ $json['60-Day Check-in'] }}",
+            "90-Day Review": "={{ $json['90-Day Review'] }}",
+            "Status": "Onboarding initiated"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Department",
+              "displayName": "Department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Manager Email",
+              "displayName": "Manager Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Day",
+              "displayName": "First Day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Work Location",
+              "displayName": "Work Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Equipment Task",
+              "displayName": "Equipment Task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "System Access",
+              "displayName": "System Access",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "30-Day Check-in",
+              "displayName": "30-Day Check-in",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "60-Day Check-in",
+              "displayName": "60-Day Check-in",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "90-Day Review",
+              "displayName": "90-Day Review",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1520,
+        0
+      ],
+      "id": "33286615-657f-40e8-bef9-0d78d6223d21",
+      "name": "Log to Tracker",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ekVGnR5Gcdl8hTuB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Personal Email'] }}",
+        "subject": "=Welcome to the team, {{ $json['Full Name'] }}!",
+        "message": "=<p>Hi {{ $json['Full Name'] }},</p> <p>Welcome to the team! We're excited to have you join us as <b>{{ $json['Job Title'] }}</b> in <b>{{ $json['Department'] }}</b>.</p> <p><b>First day:</b> {{ $json['First Day'] }}<br> <b>Location:</b> {{ $json['Work Location'] }}<br> <b>Your manager:</b> {{ $json['Manager Email'] }}</p> <p>In your first week you'll have an HR welcome session, meet your team and onboarding buddy, and complete your mandatory training by {{ $json['Training Due'] }}.</p> <p>If you have questions before you start, just reply to this email.</p> <p>See you soon!<br>People Operations</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        176
+      ],
+      "id": "9ed2a709-8f71-4c20-9eab-be84be6ec858",
+      "name": "Send Welcome Email",
+      "webhookId": "bb7e7e42-4ca9-4bdd-87d8-62369720a868",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Ie3GJayAvpfJ9UMc",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Manager Email'] }}",
+        "subject": "=Action needed: onboarding plan for {{ $json['Full Name'] }}",
+        "message": "=<p>Hello,</p> <p><b>{{ $json['Full Name'] }}</b> ({{ $json['Job Title'] }}, {{ $json['Employment Type'] }}) joins your team on <b>{{ $json['First Day'] }}</b>. Here is the onboarding plan:</p> <ul> <li><b>{{ $json['IT Setup Due'] }}</b> – IT: {{ $json['Equipment Task'] }}</li> <li><b>{{ $json['IT Setup Due'] }}</b> – IT: create accounts for {{ $json['System Access'] }}</li> <li><b>{{ $json['First Day'] }}</b> – HR welcome session and team introductions</li> <li><b>{{ $json['Training Due'] }}</b> – Mandatory training: Health and Safety Awareness, Accessibility for Ontarians with Disabilities Act (AODA), Workplace Harassment Prevention</li> <li><b>{{ $json['30-Day Check-in'] }}</b> – 30-day check-in: goals and early feedback</li> <li><b>{{ $json['60-Day Check-in'] }}</b> – 60-day check-in: progress and support needs</li> <li><b>{{ $json['90-Day Review'] }}</b> – 90-day review: confirm probation outcome</li> </ul> <p>Please assign an onboarding buddy before the first day.</p> <p>Thank you,<br>People Operations</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        400
+      ],
+      "id": "7ee7517e-659c-472a-92e7-725858124b78",
+      "name": "Notify Hiring Manager",
+      "webhookId": "b63ebaae-eb1e-4e6b-9d06-ddf0d2560d0e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Ie3GJayAvpfJ9UMc",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Form and key dates",
+        "height": 128,
+        "width": 448
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -144
+      ],
+      "id": "e9f29752-6129-491c-96f7-e0ce4c4859c4",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Remote or office equipment",
+        "height": 80,
+        "width": 480
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        224,
+        -288
+      ],
+      "id": "fd9331ff-6ac4-40a7-a0e6-27b3bdde1667",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Department access rules",
+        "height": 80,
+        "width": 320
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        816,
+        -640
+      ],
+      "id": "48b977f8-fe3b-4e38-a3c0-0bc14b86e56b",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Tracker and emails",
+        "height": 80,
+        "width": 336
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        -96
+      ],
+      "id": "d3054df6-501e-4353-85f3-4fdb38ad79f1",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a6985d53-2bd2-4fbc-bdb7-f0951bbd6e98",
+              "name": "First Day",
+              "value": "={{ $json['Start Date'].toDateTime().toFormat('cccc, MMMM d, yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "2488e9a5-660e-47d0-9ab0-546d8df59d28",
+              "name": "IT Setup Due",
+              "value": "={{ $json['Start Date'].toDateTime().minus({ days: 5 }).toFormat('MMM d, yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "0ff68671-8b70-4e97-98ca-3aaf08739ba3",
+              "name": "Training Due",
+              "value": "={{ $json['Start Date'].toDateTime().plus({ days: 4 }).toFormat('MMM d, yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "144dab35-29cc-4fb8-8cee-3b275bacb11f",
+              "name": "30-Day Check-in",
+              "value": "={{ $json['Start Date'].toDateTime().plus({ days: 30 }).toFormat('MMM d, yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "7af913fd-bcbc-4f37-bda9-ff6b06888ceb",
+              "name": "60-Day Check-in",
+              "value": "={{ $json['Start Date'].toDateTime().plus({ days: 60 }).toFormat('MMM d, yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "82f04d17-4cd6-42e1-b595-f8c1553cf059",
+              "name": "90-Day Review",
+              "value": "={{ $json['Start Date'].toDateTime().plus({ days: 90 }).toFormat('MMM d, yyyy') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -128,
+        0
+      ],
+      "id": "48804907-66a6-444c-8fa3-0e2991589b4e",
+      "name": "Calculate Key Dates"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Calculate Key Dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Remote?": {
+      "main": [
+        [
+          {
+            "node": "Remote Equipment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Office Equipment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Office Equipment": {
+      "main": [
+        [
+          {
+            "node": "Department Access",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remote Equipment": {
+      "main": [
+        [
+          {
+            "node": "Department Access",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Department Access": {
+      "main": [
+        [
+          {
+            "node": "Access – Engineering",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Access – HR",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Access – Sales",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Access – Product",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Access – Finance",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Access – IT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Access – Standard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Access – Engineering": {
+      "main": [
+        [
+          {
+            "node": "Onboarding Plan Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Access – HR": {
+      "main": [
+        [
+          {
+            "node": "Onboarding Plan Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Access – Sales": {
+      "main": [
+        [
+          {
+            "node": "Onboarding Plan Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Access – Product": {
+      "main": [
+        [
+          {
+            "node": "Onboarding Plan Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Access – Finance": {
+      "main": [
+        [
+          {
+            "node": "Onboarding Plan Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Access – IT": {
+      "main": [
+        [
+          {
+            "node": "Onboarding Plan Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Access – Standard": {
+      "main": [
+        [
+          {
+            "node": "Onboarding Plan Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Onboarding Plan Ready": {
+      "main": [
+        [
+          {
+            "node": "Log to Tracker",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Welcome Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Hiring Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Key Dates": {
+      "main": [
+        [
+          {
+            "node": "Is Remote?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "465ded76-cf59-42d7-bd48-13e418376a89",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4eb83597f235056a0421a6de386508747bd16320a5bf2bfa06439302355b15e1"
+  },
+  "nodeGroups": [],
+  "id": "kT1q3CRq2IQsTilu",
+  "tags": []
+}
