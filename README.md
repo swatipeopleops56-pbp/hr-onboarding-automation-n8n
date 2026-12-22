@@ -4,6 +4,14 @@ An onboarding workflow I designed and built in **n8n**. HR fills in **one form**
 
 ![Workflow canvas](workflow.png)
 
+## Watch the demo
+
+▶️ [Watch the New Hire Onboarding Automation demo](https://www.loom.com/share/18c7c58c6e8a45b7b0e3117945b2e6a2)
+
+See one form update the tracker and send the onboarding emails.
+
+▶️ Related project: [Watch the New Hire Q&A Agent demo](https://www.loom.com/share/e8f018894c5f4f278722317bf55b2582)
+
 ---
 
 ## The problem
